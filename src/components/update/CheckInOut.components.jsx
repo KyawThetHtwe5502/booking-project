@@ -23,7 +23,7 @@ export function CheckInOutComponents({ className }) {
       <BsCalendar className="text-4xl text-gray-500 dark:text-gray-400"/>
       <div className={cn("grid gap-2 w-full", className)}>
 
-        <Popover className="">
+        <Popover>
 
           <PopoverTrigger className="  xl:px-0 lg:px-0 md:px-0">
 
@@ -31,11 +31,11 @@ export function CheckInOutComponents({ className }) {
               id="date"
               variant="outline"
               className={cn(
-                "xl:w-[220px] lg:w-[220px]  w-full  justify-start text-left hover:bg-white dark:dark:bg-[#191B1D] dark:hover:bg-opacity-100   border-gray-400 py-7 dark:text-gray-300 relative  -z[10] font-sans",
+                "xl:w-[220px] lg:w-[220px] w-full justify-start text-left hover:bg-white dark:bg-[#191B1D] dark:hover:bg-opacity-100 border-gray-400 py-7 dark:text-gray-300 relative z-10 font-sans",
                 !date && "text-muted-foreground"
               )}
             >
-              <h3 className="absolute top-0 -translate-y-4 z-[10] text-base bg-white dark:text-gray-300 dark:dark:bg-[#191B1D] dark:hover:bg-opacity-100 text-gray-500 font-normal px-2 ">Check in - out</h3>
+              <h3 className="absolute top-0 -translate-y-4 z-10 text-base bg-white dark:text-gray-300 dark:bg-[#191B1D] dark:hover:bg-opacity-100 text-gray-500 font-normal px-2">Check in - out</h3>
               {date?.from ? (
                 date.to ? (
                   <>

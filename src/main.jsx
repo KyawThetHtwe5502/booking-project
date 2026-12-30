@@ -4,7 +4,7 @@ import App from './App.jsx'
 import { ThemeProvider } from "./contexts/themecontext.jsx"
 import './index.css'
 import { BrowserRouter as Router } from 'react-router-dom'
-import "../node_modules/waypoints/lib/noframework.waypoints.js"
+import "waypoints/lib/noframework.waypoints.js"
 
 
 

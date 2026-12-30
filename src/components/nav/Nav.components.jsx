@@ -3,17 +3,19 @@ import React, { useEffect, useState } from 'react'
 import DropDownComponents from '../update/DropDown.components'
 import { DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from "../../components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
-import { Label } from "../ui/label"
-import { FaHotel, FaEarthAmericas, FaCar, FaPlane, FaBars, FaXmark } from "react-icons/fa6";
 import { BsBell, BsInfoCircle, BsPower, BsMoonStars, BsCircleHalf, BsGear, BsSun, BsFillGrid3X3GapFill } from "react-icons/bs";
 
-import NavigationComponents from '../update/Navigation.components';
 import { Badge } from '../ui/badge';
 import { CiBookmarkCheck, CiHeart } from "react-icons/ci";
 import { NavLink } from 'react-router-dom';
-import MobileDropDownComponents from '../update/MobileDropDown.components';
 import { useTheme } from '../../contexts/themecontext'
 
+const primaryNavClass = ({ isActive }) =>
+  `px-3 py-2 text-base rounded-md transition-colors ${
+    isActive
+      ? 'bg-blue-100 text-blue-700 dark:bg-[#8e85e61a] dark:text-blue-400'
+      : 'text-slate-600 dark:text-white hover:text-blue-600'
+  }`
 
 
 
@@ -23,7 +25,7 @@ const NavComponents = () => {
   const { theme, setTheme } = useTheme()
 
   useEffect(() => {
-    const waypoint = new Waypoint({
+    const waypoint = new window.Waypoint({
       element: document.getElementById('waypoint'),
       handler: function (direction) {
         if (direction === "down") {
@@ -36,6 +38,7 @@ const NavComponents = () => {
 
 
 
+    return () => waypoint.destroy()
   }, [])
   return (
     <section className={`${fixedNav && "fixed-nav"} w-full py-2  dark:bg-darkBg bg-white z-[100]`}>
@@ -46,103 +49,21 @@ const NavComponents = () => {
               <img className='w-32 dark:hidden' src="logo.svg" />
               <img className='w-32 hidden dark:inline-block' src="logo-light.svg" />
             </div>
-            <span className='hidden md:inline-block lg:inline-block'>
-              <MobileDropDownComponents className="w-[400px] inline-block ">
-                <DropdownMenuItem className="w-[400px]">
-                  <DropDownComponents button={"Hotel"}   >
-                    <NavLink to={"/"}>
-                      <Button className="bg-white text-slate-800 hover:bg-accent hover:text-blue-600 w-full pr-20">Hotel Home</Button>
-                    </NavLink>
-                    <NavLink to={"/hotel-chain"}>
-                      <Button className=" bg-white text-slate-800 hover:bg-accent hover:text-blue-600 w-full pr-20">Hotel Chain</Button></NavLink>
-                  </DropDownComponents>
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <DropDownComponents button="Pages">
-                    <NavLink to={"/contact"} >
-                      <Button className="bg-white text-slate-800 hover:bg-accent hover:text-blue-600 w-full  pr-24">Contact</Button>
-                    </NavLink>
-                    <NavLink to={"/team"}>
-                      <Button className=" bg-white text-slate-800 hover:bg-accent hover:text-blue-600 w-full pr-20">Our Team</Button>
-                    </NavLink>
-                  </DropDownComponents>
-                </DropdownMenuItem>
-              </MobileDropDownComponents>
-            </span>
-            <div className='hidden xl:flex xl:items-center xl:gap-x-2'>
-              <NavigationComponents item="Hotel"   >
-                <Button className="bg-white dark:bg-opacity-0 dark:text-gray-400 dark:hover:text-blue-400 text-slate-800 hover:bg-accent  hover:text-blue-600 w-full pr-20">Hotel Home</Button>
-                <NavLink to={"/hotel-chain"}>
-                  <Button className=" bg-white dark:bg-opacity-0 dark:text-gray-400 dark:hover:text-blue-400 text-slate-800 hover:bg-accent hover:text-blue-600 w-full pr-20">Hotel Chain</Button></NavLink>
-              </NavigationComponents>
-              <NavigationComponents item="Pages">
-                <NavLink to={"/contact"} >
-                  <Button className="bg-white dark:bg-opacity-0 dark:text-gray-400 dark:hover:text-blue-400 text-slate-800 hover:bg-accent hover:text-blue-600 w-full  pr-24">Contact</Button>
-                </NavLink>
-                <NavLink to={"/team"}>
-                  <Button className=" bg-white dark:bg-opacity-0 dark:text-gray-400 dark:hover:text-blue-400 text-slate-800 hover:bg-accent hover:text-blue-600 w-full pr-20">Our Team</Button>
-                </NavLink>
-              </NavigationComponents>
-
-            </div>
           </div>
           <div className='flex items-center gap-x-4'>
-            <div className='hidden  xl:flex items-center gap-x-1'>
-              <Button className="bg-blue-100 text-blue-600 text-base dark:bg-[#8e85e61a] hover:bg-blue-100">
-                <FaHotel className="mr-2 h-4 w-4" /> Hotel
-              </Button>
-              <Button className="bg-white text-slate-600 dark:text-white text-base dark:bg-darkBg dark:hover:bg-[#8e85e61a] hover:bg-blue-100 hover:text-blue-600 dark:hover:text-blue-600">
-                <FaPlane className="mr-2 h-4 w-4 " /> Flight
-              </Button>
-              <Button className="bg-white text-slate-600 dark:text-white text-base dark:bg-darkBg dark:hover:bg-[#8e85e61a] hover:bg-blue-100 hover:text-blue-600 dark:hover:text-blue-600">
-                <FaEarthAmericas className="mr-2 h-4 w-4" /> Tour
-              </Button>
-              <Button className="bg-white text-slate-600 dark:text-white text-base dark:bg-darkBg dark:hover:bg-[#8e85e61a] hover:bg-blue-100 hover:text-blue-600 dark:hover:text-blue-600">
-                <FaCar className="mr-2 h-4 w-4" /> Cab
-              </Button>
-
+            <div className='hidden xl:flex items-center gap-x-1'>
+              <NavLink end to="/" className={primaryNavClass}>Hotel Home</NavLink>
+              <NavLink to="/hotel-chain" className={primaryNavClass}>Hotel Chain</NavLink>
+              <NavLink to="/contact" className={primaryNavClass}>Contact</NavLink>
+              <NavLink to="/team" className={primaryNavClass}>Our Team</NavLink>
             </div>
             <div className='flex items-center gap-x-4'>
-              <span className='md:hidden lg:hidden xl:hidden'>
-                <MobileDropDownComponents className="w-[400px] inline-block ">
-                  <DropdownMenuItem className="w-[400px]">
-                    <DropDownComponents button={"Hotel"}   >
-                      <NavLink to={"/"}>
-                        <Button className="bg-white text-slate-800 hover:bg-accent hover:text-blue-600 w-full pr-20">Hotel Home</Button>
-                      </NavLink>
-                      <NavLink to={"/hotel-chain"}>
-                        <Button className=" bg-white text-slate-800 hover:bg-accent hover:text-blue-600 w-full pr-20">Hotel Chain</Button></NavLink>
-                    </DropDownComponents>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <DropDownComponents button="Pages">
-                      <NavLink to={"/contact"} >
-                        <Button className="bg-white text-slate-800 hover:bg-accent hover:text-blue-600 w-full  pr-24">Contact</Button>
-                      </NavLink>
-                      <NavLink to={"/team"}>
-                        <Button className=" bg-white text-slate-800 hover:bg-accent hover:text-blue-600 w-full pr-20">Our Team</Button>
-                      </NavLink>
-                    </DropDownComponents>
-                  </DropdownMenuItem>
-                </MobileDropDownComponents>
-              </span>
               <span className='xl:hidden'>
-                <DropDownComponents className="flex flex-col " button={<span className='inline-flex items-center gap-x-1'><BsFillGrid3X3GapFill className='text-2xl' /> <span className='hidden md:inline-block lg:inline-block text-lg '>Category</span> </span>}>
-
-                  <Button className="bg-blue-100 text-blue-600 text-base dark:bg-[#8e85e61a] hover:bg-blue-100">
-                    <FaHotel className="mr-2 h-4 w-4" /> Hotel
-                  </Button>
-                  <Button className="bg-white text-slate-600 dark:text-white text-base dark:bg-darkBg dark:hover:bg-[#8e85e61a] hover:bg-blue-100 hover:text-blue-600 dark:hover:text-blue-600">
-                    <FaPlane className="mr-2 h-4 w-4 " /> Flight
-                  </Button>
-                  <Button className="bg-white text-slate-600 dark:text-white text-base dark:bg-darkBg dark:hover:bg-[#8e85e61a] hover:bg-blue-100 hover:text-blue-600 dark:hover:text-blue-600">
-                    <FaEarthAmericas className="mr-2 h-4 w-4" /> Tour
-                  </Button>
-                  <Button className="bg-white text-slate-600 dark:text-white text-base dark:bg-darkBg dark:hover:bg-[#8e85e61a] hover:bg-blue-100 hover:text-blue-600 dark:hover:text-blue-600">
-                    <FaCar className="mr-2 h-4 w-4" /> Cab
-                  </Button>
-
-
+                <DropDownComponents className="flex flex-col" button={<span className='inline-flex items-center gap-x-1'><BsFillGrid3X3GapFill className='text-2xl' /> <span className='hidden md:inline-block lg:inline-block text-lg'>Menu</span></span>}>
+                  <NavLink to="/"><Button className="w-full justify-start">Hotel Home</Button></NavLink>
+                  <NavLink to="/hotel-chain"><Button className="w-full justify-start">Hotel Chain</Button></NavLink>
+                  <NavLink to="/contact"><Button className="w-full justify-start">Contact</Button></NavLink>
+                  <NavLink to="/team"><Button className="w-full justify-start">Our Team</Button></NavLink>
                 </DropDownComponents>
               </span>
               <DropDownComponents button={<div className='bg-white  p-1 relative dark:bg-darkBg '>

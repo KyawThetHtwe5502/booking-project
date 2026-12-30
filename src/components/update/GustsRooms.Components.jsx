@@ -64,7 +64,7 @@ export function ComboboxDemo() {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="xl:w-[220px] w-full md:w-full flex justify-between dark:text-gray-200 dark:bg-[#191B1D] dark:hover:bg-opacity-100] text-base hover:bg-white py-7 relative border border-gray-400"
+          className="xl:w-[220px] w-full md:w-full flex justify-between dark:text-gray-200 dark:bg-[#191B1D] dark:hover:bg-opacity-100 text-base hover:bg-white py-7 relative border border-gray-400"
         >
           <h3 className="absolute top-0 -translate-y-4 z-[10] dark:bg-[#191B1D] text-base dark:text-gray-300 bg-white text-gray-500 font-normal px-2 ">Gusts & rooms</h3>
 
